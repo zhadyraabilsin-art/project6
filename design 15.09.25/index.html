@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Book Club</title>
+  <style>
+    §§§§§§§§§§§§§§§§§§§§§§§§§§§§§§§§§ body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background: #fafafa;
+      color: #1d1d1f;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-height: 100vh;
+      padding: 4rem 8%;
+      background-image: linear-gradient(0deg, transparent 24%, rgba(0, 0, 0, 0.05) 25%, rgba(0, 0, 0, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, 0.05) 75%, rgba(0, 0, 0, 0.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, 0.05) 25%, rgba(0, 0, 0, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, 0.05) 75%, rgba(0, 0, 0, 0.05) 76%, transparent 77%, transparent);
+      background-size: 40px 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin: 0 0 1rem;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #d6814d, #000);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-text .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border: 2px solid #000;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 1.5rem;
+      transition: background 0.3s;
+    }
+
+    .hero-text .btn:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .social-proof img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .stars {
+      color: #f79c42;
+      font-size: 1.1rem;
+      margin: 0 4px;
+    }
+
+    .hero-img img {
+      width: 100%;
+      border-radius: 14px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4rem 8%;
+    }
+
+    .section img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    .content h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1.1rem;
+      color: #334155;
+    }
+
+    .features {
+      align-items: center;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .journey {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px;
+    }
+
+    .journey h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .step {
+      width: 150px;
+    }
+
+    .number {
+      display: inline-block;
+      border: 2px solid #000;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .arrow {
+      font-size: 20px;
+      color: orange;
+      margin: 0 10px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .plans {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .plan {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      width: 200px;
+      text-align: center;
+    }
+
+    .plan h3 {
+      margin: 10px 0;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    ul li {
+      margin: 5px 0;
+    }
+
+    button {
+      background: #fbeee6;
+      border: 1px solid #000;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffd8b0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .stars {
+      color: orange;
+      font-size: 20px;
+      margin-bottom: 20px;
+      margin-top: 150px;
+    }
+
+    .quote {
+      font-size: 20px;
+      font-weight: bold;
+      color: #003344;
+      margin-bottom: 20px;
+      margin-left: 400px;
+      margin-right: 400px;
+    }
+
+    .author {
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        <span class="gradient">Join the ultimate</span><br>
+      </h1>
+      <p>
+        Turn your reading time into learning time with fellow tech enthusiasts.
+        Get curated recommendations, join vibrant discussions, and level up your
+        skills one chapter at a time.
+      </p>
+      <a href="#" class="btn">REVIEW MEMBERSHIP OPTIONS ↓</a>
+
+      <div class="social-proof">
+        <img src="https://i.pravatar.cc/36?img=1" alt="">
+        <img src="https://i.pravatar.cc/36?img=2" alt="">
+        <img src="https://i.pravatar.cc/36?img=3" alt="">
+        <span class="stars">★★★★★</span>
+        <span>200+ developers joined already</span>
+      </div>
+    </div>
+
+
+    <div class="hero-img">
+      <img src="Снимок экрана 2025-09-15 в 09.26.29.png" alt="1">
+    </div>
+  </section>
+
+  <section class="section">
+
+    <div class="image">
+      <img src="Снимок экрана 2025-09-15 в 19.52.31.png" alt="People reading books">
+    </div>
+    <div class="content">
+      <h2>Read together,<br>grow together</h2>
+      <ul class="features">
+        <li>
+          <ol>
+            Monthly curated tech reads selected by industry experts
+          </ol>
+        </li>
+        <li>
+          <ol>
+            Virtual and in-person meetups for deep-dive discussions
+          </ol>
+        </li>
+        <li>
+          <ol>
+            Early access to new tech book releases
+          </ol>
+        </li>
+        <li>
+          <ol>
+            Author Q&amp;A sessions with tech thought leaders
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <div class="journey">
+    <h2>Your tech reading journey</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="number">1</div>
+        <p>Choose your membership tier</p>
+      </div>
+      <span class="arrow">➜</span>
+      <div class="step">
+        <div class="number">2</div>
+        <p>Get your monthly book selection</p>
+      </div>
+      <span class="arrow">➜</span>
+      <div class="step">
+        <div class="number">3</div>
+        <p>Join our discussion forums</p>
+      </div>
+      <span class="arrow">➜</span>
+      <div class="step">
+        <div class="number">4</div>
+        <p>Attend exclusive meetups</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Membership options</h2>
+  <div class="plans">
+
+    <div class="plan">
+      <h3>Starter</h3>
+      <div class="price">$19 /month</div>
+      <ul>
+        <li>✔ 1 book/month</li>
+        <li>✔ Online forums</li>
+      </ul>
+      <button>SUBSCRIBE NOW</button>
+    </div>
+
+    <div class="plan">
+      <h3>Pro</h3>
+      <div class="price">$29 /month</div>
+      <ul>
+        <li>✔ 2 books/month</li>
+        <li>✔ Virtual meetups</li>
+      </ul>
+      <button>SUBSCRIBE NOW</button>
+    </div>
+
+    <div class="plan">
+      <h3>Enterprise</h3>
+      <div class="price">Custom</div>
+      <ul>
+        <li>✔ Team access</li>
+        <li>✔ Private sessions</li>
+      </ul>
+      <button>TALK TO US</button>
+    </div>
+  </div>
+  <div class="testimonial">
+    <div class="stars">★★★★★</div>
+    <div class="quote">
+      "This book club transformed my technical reading
+      from a solitary activity into an enriching community
+      experience. The discussions are gold!"
+    </div>
+    <div class="author">Sarah Chen, Software Architect</div>
+  </div>
+</body>
+
+</html>
